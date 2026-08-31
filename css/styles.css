@@ -386,6 +386,15 @@
   .footer-disclaimer{ font-size: 0.75rem; opacity: 0.55; max-width: 640px; margin-top: 20px; line-height:1.7; }
 
   /* ---------- Responsive ---------- */
+  /* Home/hero en escritorio: más aire respecto al header fijo */
+  @media (min-width: 901px){
+    .hero{
+      padding-top: 252px; /* punto intermedio entre los 168px originales y los 336px de una revisión anterior; deja ~80px de aire limpio bajo el header fijo (~171px sin hacer scroll) */
+    }
+    #inicio{
+      scroll-margin-top: 172px; /* evita que el header fijo tape el inicio de la sección al navegar por anclas (menú, logo) */
+    }
+  }
   @media (min-width: 901px) and (max-width: 1119px){
     nav{ gap: 16px; }
     .nav-link{ font-size: 0.8rem; }
@@ -396,7 +405,36 @@
     header .wrap{ flex-direction: row; align-items:center; justify-content: space-between; }
     .hero{ padding-top: 96px; padding-bottom: 64px; }
     .hero-photo-wrap{ margin-top: 34px; }
-    .hero-photo{ aspect-ratio: auto; min-height: 300px; }
+    .hero-photo{ aspect-ratio: auto; min-height: 300px; overflow: hidden; }
+
+    /* Home móvil: foto más clara + texto oscuro (en vez de foto oscura + texto claro) */
+    .hero-photo img{
+      filter: brightness(1.18) saturate(0.92);
+    }
+    .hero-photo-scrim{
+      background: linear-gradient(180deg, rgba(244,239,226,0) 0%, rgba(244,239,226,0.4) 30%, rgba(244,239,226,0.86) 100%);
+    }
+    .hero-photo-content .hero-underline path{
+      stroke: var(--indigo-deep);
+    }
+    .hero-photo-content .lead{
+      color: var(--indigo-deep);
+      text-shadow: none;
+    }
+    .hero-photo-content .hero-actions .btn.ghost{
+      color: var(--indigo-deep);
+      border-color: rgba(24,32,25,0.35);
+    }
+    .hero-photo-content .hero-actions .btn.ghost:hover{
+      background: rgba(24,32,25,0.06);
+      color: var(--indigo-deep);
+      border-color: var(--indigo-deep);
+    }
+    .hero-photo-content .hero-disclaimer{
+      color: rgba(24,32,25,0.78);
+      border-left-color: rgba(24,32,25,0.35);
+    }
+
     .hero-photo-content{ padding: 24px 20px 26px; }
     .hero-photo-content .hero-underline{ margin-bottom: 14px; }
     .hero-photo-content .lead{ font-size: 0.96rem; margin-bottom: 18px; }
@@ -424,6 +462,17 @@
     .hero-kanji{ font-size: 80vw; opacity: 0.05; }
     .gallery-strip{ grid-template-columns: 1fr 1fr; }
   }
+
+  /* Home/hero móvil: recuadro semitransparente detrás únicamente del párrafo principal (.lead) */
+  @media (max-width: 768px){
+    .hero-photo-content .lead{
+      background-color: rgba(255, 255, 255, 0.5);
+      padding: 1rem 1.2rem;
+      border-radius: 11px;
+      color: var(--indigo-deep);
+    }
+  }
+
   @media (max-width: 560px){
     .wrap{ padding: 0 20px; }
     .gallery-strip{ grid-template-columns: 1fr; }
@@ -541,6 +590,60 @@
       #sesion .tl-content > *:first-child{ justify-self:end; text-align:right; }
       #sesion .tl-content > *:last-child{ justify-self:start; text-align:left; }
       #sesion .tl-photo{ margin: 0; }
+    }
+
+    /* ---------- Paso a paso: fix móvil (línea y círculos se superponían a fotos/texto) ---------- */
+    @media (max-width: 768px){
+      /* 1. Oculta la línea vertical central: en columna no hay nada que "conectar" y así deja de atravesar fotos y texto */
+      #sesion .timeline::before{
+        display: none;
+      }
+
+      /* 2. Cada paso pasa a ser una tarjeta vertical independiente */
+      #sesion .tl-step{
+        padding: 0;
+        margin-bottom: 28px;
+        background: #fff;
+        border: 1px solid var(--paper-line);
+        border-radius: 18px;
+        box-shadow: 0 4px 18px rgba(24,32,25,0.07);
+      }
+      #sesion .tl-step:last-child{ margin-bottom: 0; }
+
+      #sesion .tl-dot{
+        margin: 24px auto 14px;
+        box-shadow: 0 0 0 6px #fff; /* aro del círculo a juego con el fondo blanco de la tarjeta */
+      }
+
+      /* 3. Orden vertical fijo dentro de la tarjeta: círculo (ya está antes) -> imagen -> título -> texto */
+      #sesion .tl-content{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 100%;
+        margin: 0;
+        padding: 0 22px 26px;
+        text-align: center;
+      }
+      #sesion .tl-content > *:first-child,
+      #sesion .tl-content > *:last-child{
+        justify-self: unset;
+        text-align: center;
+      }
+
+      #sesion .tl-photo{
+        order: 1;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 16px;
+        border-radius: 14px;
+      }
+
+      #sesion .tl-text{
+        order: 2;
+        text-align: center;
+      }
+      #sesion .tl-text p{ text-align: center; }
     }
 
 /* ===== Section: Opiniones (testimonials) ===== */
