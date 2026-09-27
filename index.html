@@ -680,64 +680,6 @@
       #voces .exp-grid{ grid-template-columns: 1fr; }
     }
 
-/* ===== Booking modal overlay ===== */
-.booking-overlay{
-    position: fixed; inset: 0; z-index: 1000;
-    background: rgba(24,32,25,0.55);
-    display: none; align-items: center; justify-content: center;
-    padding: 20px; opacity: 0; transition: opacity 0.25s ease;
-  }
-  .booking-overlay.open{ display:flex; }
-  .booking-overlay.show{ opacity: 1; }
-  .booking-modal{
-    background: var(--paper); border-radius: 6px;
-    max-width: 440px; width:100%;
-    padding: 42px 34px 34px; position: relative; text-align: center;
-    transform: translateY(14px); transition: transform 0.3s ease;
-    box-shadow: 0 20px 60px rgba(24,32,25,0.25);
-    border: 1px solid var(--paper-line);
-  }
-  .booking-overlay.show .booking-modal{ transform: translateY(0); }
-  .booking-close{
-    position:absolute; top:12px; right:12px;
-    width:34px; height:34px; border-radius:50%;
-    border:1px solid var(--paper-line); background:transparent;
-    color: var(--ink-soft); font-size:1.15rem; line-height:1;
-    cursor:pointer; display:flex; align-items:center; justify-content:center;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .booking-close:hover{ background: var(--paper-deep); color: var(--ink); }
-  .booking-badge{
-    width:44px; height:44px; margin:0 auto 16px; border-radius:50%;
-    border:1.5px solid var(--seal); color: var(--seal);
-    font-family: var(--display); font-size:1.1rem; font-weight:700;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .booking-modal h3{
-    font-family: var(--display); font-size:1.35rem; color: var(--indigo-deep);
-    margin-bottom: 8px; line-height:1.3;
-  }
-  .booking-modal .booking-sub{ color: var(--stone); font-size:0.92rem; margin-bottom: 28px; }
-  .booking-options{ display:flex; flex-direction:column; gap:14px; }
-  .booking-option{
-    display:block; width:100%; text-align:left;
-    background: transparent; border:1px solid var(--paper-line);
-    border-radius:4px; padding:18px 20px; cursor:pointer;
-    font-family: var(--body); color: var(--ink);
-    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
-  }
-  .booking-option:hover, .booking-option:focus-visible{
-    border-color: var(--seal); background: var(--paper-deep); transform: translateY(-1px);
-  }
-  .booking-option .booking-option-title{
-    font-family: var(--display); font-size:1.05rem; color: var(--indigo-deep); margin-bottom:3px;
-  }
-  .booking-option .booking-option-sub{ font-size:0.82rem; color: var(--stone); }
-  @media (max-width:480px){
-    .booking-modal{ padding: 34px 20px 26px; }
-    .booking-option{ padding:16px 16px; }
-  }
-
 /* ===== Legal pages overlay ===== */
 .legal-overlay{
     position: fixed; inset: 0; z-index: 1200;
@@ -1290,7 +1232,7 @@
         </div>
         <div class="contact-block">
           <div class="lbl">Horario</div>
-          <div class="val">Lunes a viernes · 10:00–20:00 · Málaga<br>De forma ocasional, también en Granada y Torrox Costa (bajo cita previa)</div>
+          <div class="val">Lunes a sábado · 10:00–20:00 · Málaga<br>De forma ocasional, también en Granada y Torrox Costa (bajo cita previa)</div>
         </div>
         <a href="https://wa.me/34684794164" id="whatsappBtn" class="btn" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
@@ -1348,29 +1290,6 @@
 
 <!-- ===== Cal.com "Pop-up via element click" embed — se carga solo tras el consentimiento de cookies, ver Política de cookies ===== -->
 
-<!-- ===== Modal de selección de ubicación (Reservar cita) ===== -->
-
-<div class="booking-overlay" id="bookingOverlay">
-  <div class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
-    <button class="booking-close" id="bookingClose" aria-label="Cerrar">&times;</button>
-    <div class="booking-badge">約</div>
-    <h3 id="bookingModalTitle">¿Dónde quieres realizar tu sesión?</h3>
-    <p class="booking-sub">Elige la consulta que te resulte más cómoda.</p>
-    <div class="booking-options">
-      <button
-        type="button"
-        class="booking-option"
-        data-cal-link="terapiajaponesaseitai-xhruhj/15min"
-        data-cal-namespace="15min"
-        data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
-      >
-        <div class="booking-option-title">Sesión en Málaga</div>
-        <div class="booking-option-sub">Consulta presencial en Málaga</div>
-      </button>
-    </div>
-  </div>
-</div>
-
 
 <!-- ===== Páginas legales (Aviso legal / Política de privacidad / Política de cookies) ===== -->
 
@@ -1388,8 +1307,7 @@
         En cumplimiento del deber de información, se ponen a disposición del usuario los siguientes datos:<br>
         <strong>Titular:</strong> Akiko Koizumi<br>
         <strong>Nombre comercial:</strong> SeitaiMálaga<br>
-        <strong>Domicilio profesional:</strong> C/ Cruz del Humilladero, 11, Málaga, España<br>
-        <strong>NIF/DNI/NIE:</strong> <span class="legal-pending">[PENDIENTE DE COMPLETAR]</span><br>
+        <strong>Domicilio profesional:</strong> C/ Corregidor Paz Guzmán, 11, Málaga, España<br>
         <strong>Correo electrónico:</strong> terapiajaponesaseitai@gmail.com<br>
         <strong>Teléfono:</strong> +34 684 79 41 64
       </p>
@@ -1429,8 +1347,7 @@
       <h3>Responsable del tratamiento</h3>
       <p>
         <strong>Responsable:</strong> Akiko Koizumi (SeitaiMálaga)<br>
-        <strong>Domicilio:</strong> C/ Cruz del Humilladero, 11, Málaga, España<br>
-        <strong>NIF/DNI/NIE:</strong> <span class="legal-pending">[PENDIENTE DE COMPLETAR]</span><br>
+        <strong>Domicilio:</strong> C/ Corregidor Paz Guzmán, 11, Málaga, España<br>
         <strong>Correo electrónico:</strong> terapiajaponesaseitai@gmail.com<br>
         <strong>Teléfono:</strong> +34 684 79 41 64
       </p>
@@ -1449,10 +1366,10 @@
       <p>El tratamiento se basa en el consentimiento del usuario, prestado al ponerse en contacto o al realizar una reserva (art. 6.1.a RGPD), y, cuando corresponde, en la ejecución de medidas precontractuales o contractuales necesarias para prestar el servicio solicitado (art. 6.1.b RGPD).</p>
 
       <h3>Conservación</h3>
-      <p>Los datos se conservarán durante el tiempo necesario para gestionar la relación con el usuario y, posteriormente, durante los plazos legalmente exigibles. <span class="legal-pending">[PENDIENTE DE COMPLETAR / VERIFICAR plazo exacto de conservación]</span>.</p>
+      <p>Los datos se conservarán durante el tiempo necesario para gestionar la relación con el usuario y, posteriormente, durante los plazos legalmente exigibles.</p>
 
       <h3>Destinatarios</h3>
-      <p>No se ceden datos a terceros salvo obligación legal. Para la gestión de citas se utiliza la plataforma externa de reservas online <strong>Cal.com</strong>, que actúa como proveedor del servicio de agenda y puede tratar los datos facilitados en el proceso de reserva conforme a su propia política de privacidad, disponible en cal.com/privacy. No se ha confirmado el uso de ningún otro proveedor o encargado del tratamiento en esta web. <span class="legal-pending">[VERIFICAR si existen otros encargados del tratamiento antes de publicar]</span>.</p>
+      <p>No se ceden datos a terceros salvo obligación legal. Para la gestión de citas se utiliza la plataforma externa de reservas online <strong>Cal.com</strong>, que actúa como proveedor del servicio de agenda y puede tratar los datos facilitados en el proceso de reserva conforme a su propia política de privacidad, disponible en cal.com/privacy. No se ha confirmado el uso de ningún otro proveedor o encargado del tratamiento en esta web.</p>
 
       <h3>Derechos de las personas usuarias</h3>
       <p>El usuario puede ejercer en cualquier momento sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, escribiendo a <strong>terapiajaponesaseitai@gmail.com</strong>, adjuntando copia de un documento que acredite su identidad. Asimismo, tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es) si considera que el tratamiento no se ajusta a la normativa vigente.</p>
@@ -1461,10 +1378,10 @@
       <p>Basta con enviar un correo electrónico a la dirección indicada anteriormente, especificando el derecho que se desea ejercer.</p>
 
       <h3>Seguridad</h3>
-      <p>Se adoptan medidas técnicas y organizativas razonables para proteger los datos personales frente a accesos no autorizados, pérdida o alteración. <span class="legal-pending">[PENDIENTE DE VERIFICAR / DETALLAR medidas concretas]</span>.</p>
+      <p>Se adoptan medidas técnicas y organizativas razonables para proteger los datos personales frente a accesos no autorizados, pérdida o alteración.</p>
 
       <h3>Transferencias internacionales</h3>
-      <p>En la medida en que el proveedor del sistema de reservas (Cal.com) u otros servicios utilizados puedan implicar una transferencia de datos fuera del Espacio Económico Europeo, esta se realizará, en su caso, con las garantías exigidas por la normativa aplicable. <span class="legal-pending">[PENDIENTE DE VERIFICAR alcance exacto de estas transferencias]</span>.</p>
+      <p>En la medida en que el proveedor del sistema de reservas (Cal.com) u otros servicios utilizados puedan implicar una transferencia de datos fuera del Espacio Económico Europeo, esta se realizará, en su caso, con las garantías exigidas por la normativa aplicable.</p>
 
       <h3>Modificaciones de esta política</h3>
       <p>Esta política de privacidad puede actualizarse para adaptarse a novedades legislativas o cambios en los servicios utilizados por esta web. Se recomienda revisar esta página periódicamente.</p>
@@ -1493,7 +1410,7 @@
       <ul>
         <li><strong>Cookie de preferencias de cookies (propia):</strong> guarda tu elección sobre esta política (aceptar, rechazar o configurar) para no volver a preguntarte en cada visita.</li>
         <li><strong>Tipografías de Google Fonts (fonts.googleapis.com / fonts.gstatic.com):</strong> se cargan para mostrar correctamente el diseño de la web. Según la información pública de Google, este servicio no suele instalar cookies de seguimiento, aunque tu navegador se conecta a los servidores de Google para descargar las fuentes.</li>
-        <li><strong>Sistema de reservas online (Cal.com):</strong> se activa únicamente si aceptas esta categoría (o pulsas "Reservar cita" y das tu consentimiento). Este proveedor externo puede instalar sus propias cookies técnicas para gestionar el proceso de reserva, por ejemplo para evitar que dos personas reserven el mismo horario a la vez. El listado exacto de cookies, su nombre y duración dependen de Cal.com; puedes consultarlos en cal.com/privacy. <span class="legal-pending">[PENDIENTE DE VERIFICAR listado exacto y duración de estas cookies]</span>.</li>
+        <li><strong>Sistema de reservas online (Cal.com):</strong> se activa únicamente si aceptas esta categoría, o si pulsas "Reservar cita", acción que esta web trata también como aceptación de esta categoría de cookies. Este proveedor externo puede instalar sus propias cookies u otras tecnologías similares para gestionar el proceso de reserva. El listado exacto de estas cookies no está detallado públicamente por Cal.com para su sistema de reservas embebido; puedes consultar su política de privacidad general en cal.com/privacy o contactar directamente con Cal.com para más información.</li>
       </ul>
       <p>No se ha detectado en el código de esta web el uso de Google Analytics, Google Tag Manager, Meta Pixel, YouTube incrustado, Google Maps incrustado como mapa interactivo, ni ninguna otra herramienta de analítica o publicidad. Si en el futuro se incorporase alguna, esta política deberá actualizarse en consecuencia.</p>
 
@@ -1583,35 +1500,6 @@ function smLoadCalCom(onReady){
     if (s && onReady) s.addEventListener('load', onReady);
     else if (onReady) setTimeout(onReady, 900);
   }
-
-// ===== Booking location modal =====
-(function(){
-    const overlay = document.getElementById('bookingOverlay');
-    const closeBtn = document.getElementById('bookingClose');
-    const triggers = document.querySelectorAll('.js-open-booking');
-
-    function openModal(e){
-      if(e) e.preventDefault();
-      overlay.classList.add('open');
-      requestAnimationFrame(() => overlay.classList.add('show'));
-      document.body.style.overflow = 'hidden';
-    }
-    function closeModal(){
-      overlay.classList.remove('show');
-      document.body.style.overflow = '';
-      setTimeout(() => overlay.classList.remove('open'), 250);
-    }
-
-    closeBtn.addEventListener('click', closeModal);
-    overlay.addEventListener('click', function(e){ if(e.target === overlay) closeModal(); });
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
-
-    // Al elegir Málaga o Granada, cerramos este modal para que el pop-up
-    // de Cal.com sea el único que quede abierto en pantalla.
-    overlay.querySelectorAll('[data-cal-link]').forEach(function(btn){
-      btn.addEventListener('click', closeModal);
-    });
-  })();
 
 // ===== Legal pages overlay + cookie consent banner =====
 (function(){
