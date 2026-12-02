@@ -808,10 +808,15 @@
     transition: background 0.2s ease, color 0.2s ease;
   }
   .loc-close:hover{ background: var(--paper-deep); color: var(--ink); }
+  .loc-card p{ color: var(--ink-soft); line-height: 1.7; margin: 0 0 28px; }
+  .loc-actions{ display: flex; justify-content: center; gap: 14px; }
+  .loc-actions .btn{ min-width: 150px; justify-content: center; font-family: inherit; cursor: pointer; }
   @media (max-width: 600px){
     .loc-card{ padding: 44px 20px 24px; }
     .loc-options{ grid-template-columns: 1fr; }
     .loc-option{ min-height: 72px; }
+    .loc-actions{ flex-direction: column-reverse; }
+    .loc-actions .btn{ width: 100%; }
   }
 
 
@@ -1340,10 +1345,22 @@
 <div class="loc-overlay" id="locationOverlay" role="dialog" aria-modal="true" aria-labelledby="locationTitle">
   <div class="loc-card">
     <button type="button" class="loc-close" id="locationClose" aria-label="Cerrar">&times;</button>
-    <h2 id="locationTitle">¿Dónde quieres reservar tu cita?</h2>
+    <h2 id="locationTitle">¿Dónde prefieres tu cita en Málaga?</h2>
     <div class="loc-options">
-      <button type="button" class="loc-option" data-booking-link="terapiajaponesaseitai-xhruhj/sesion-de-seitai-en-la-integral">Instituto La Integral</button>
-      <button type="button" class="loc-option" data-booking-link="terapiajaponesaseitai-xhruhj/15min">Magnolya Beauty by Nature</button>
+      <button type="button" class="loc-option" data-booking-link="terapiajaponesaseitai-xhruhj/sesion-de-seitai-en-la-integral">Cerca del metro Barbarela</button>
+      <button type="button" class="loc-option" data-booking-link="terapiajaponesaseitai-xhruhj/15min" data-booking-notice="true">En el Centro</button>
+    </div>
+  </div>
+</div>
+
+<!-- Aviso previo de acceso (solo para la opción "En el Centro") -->
+<div class="loc-overlay" id="accessNoticeOverlay" role="dialog" aria-modal="true" aria-labelledby="accessNoticeTitle">
+  <div class="loc-card">
+    <h2 id="accessNoticeTitle">Información importante sobre el acceso</h2>
+    <p>El acceso al espacio de Magnolya Beauty by Nature requiere bajar unas escaleras de caracol.<br>Por favor, tenlo en cuenta antes de confirmar tu cita.</p>
+    <div class="loc-actions">
+      <button type="button" class="btn ghost" id="accessNoticeBack">Volver</button>
+      <button type="button" class="btn" id="accessNoticeContinue">Continuar</button>
     </div>
   </div>
 </div>
@@ -1564,20 +1581,32 @@ function smLoadCalCom(onReady){
 // ===== Selector de ubicación para "Reservar cita" =====
 (function(){
     const overlay = document.getElementById('locationOverlay');
-    if (!overlay) return;
+    const notice = document.getElementById('accessNoticeOverlay');
+    if (!overlay || !notice) return;
     const closeBtn = document.getElementById('locationClose');
     const options = overlay.querySelectorAll('.loc-option');
-    let lastFocus = null;
-    function openChooser(){
-      lastFocus = document.activeElement;
-      overlay.classList.add('open');
-      requestAnimationFrame(function(){ overlay.classList.add('show'); });
+    const backBtn = document.getElementById('accessNoticeBack');
+    const contBtn = document.getElementById('accessNoticeContinue');
+    let lastFocus = null;     // elemento que abrió el selector
+    let lastOption = null;    // opción elegida antes del aviso
+    let pendingLink = null;   // calendario pendiente de confirmar en el aviso
+    function show(el){
+      el.classList.add('open');
+      requestAnimationFrame(function(){ el.classList.add('show'); });
       document.body.style.overflow = 'hidden';
+    }
+    function hide(el){ el.classList.remove('show','open'); }
+    function isOpen(el){ return el.classList.contains('open'); }
+    function openChooser(){
+      if (isOpen(overlay) || isOpen(notice)) return;
+      lastFocus = document.activeElement;
+      show(overlay);
       if (options[0]) options[0].focus();
     }
-    function closeChooser(){
-      overlay.classList.remove('show','open');
+    function closeAll(){
+      hide(overlay); hide(notice);
       document.body.style.overflow = '';
+      pendingLink = null;
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     function openCalendar(link){
@@ -1594,17 +1623,37 @@ function smLoadCalCom(onReady){
     options.forEach(function(opt){
       opt.addEventListener('click', function(){
         const link = opt.getAttribute('data-booking-link');
-        closeChooser();
-        openCalendar(link);
+        if (opt.hasAttribute('data-booking-notice')) {
+          // "En el Centro": primero el aviso de acceso, sin abrir todavía el calendario
+          lastOption = opt; pendingLink = link;
+          hide(overlay); show(notice);
+          backBtn.focus();
+        } else {
+          closeAll();
+          openCalendar(link);
+        }
       });
     });
-    closeBtn.addEventListener('click', closeChooser);
-    overlay.addEventListener('click', function(e){ if (e.target === overlay) closeChooser(); });
+    function backToChooser(){
+      pendingLink = null;
+      hide(notice); show(overlay);
+      (lastOption || options[0]).focus();
+    }
+    backBtn.addEventListener('click', backToChooser);
+    contBtn.addEventListener('click', function(){
+      const link = pendingLink;
+      closeAll();
+      if (link) openCalendar(link);
+    });
+    closeBtn.addEventListener('click', closeAll);
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) closeAll(); });
+    notice.addEventListener('click', function(e){ if (e.target === notice) backToChooser(); });
     document.addEventListener('keydown', function(e){
-      if (!overlay.classList.contains('open')) return;
-      if (e.key === 'Escape') { closeChooser(); return; }
+      const inNotice = isOpen(notice);
+      if (!inNotice && !isOpen(overlay)) return;
+      if (e.key === 'Escape') { inNotice ? backToChooser() : closeAll(); return; }
       if (e.key === 'Tab') {
-        const f = [closeBtn].concat(Array.prototype.slice.call(options));
+        const f = inNotice ? [backBtn, contBtn] : [closeBtn].concat(Array.prototype.slice.call(options));
         const i = f.indexOf(document.activeElement);
         if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length-1].focus(); }
         else if (!e.shiftKey && i === f.length-1) { e.preventDefault(); f[0].focus(); }
